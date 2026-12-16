@@ -22,7 +22,9 @@ jobs:
           node-version: 18.x
 
       - name: Install dependencies
-        run: npm install --include=optional
+        run: |
+          npm install --include=optional
+          npm install --no-save @oxlint/binding-linux-x64-gnu@$(node -p "require('./node_modules/oxlint/package.json').version")
 
       - name: Run code validation (Linter)
         run: npm run lint
