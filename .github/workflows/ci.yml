@@ -27,4 +27,4 @@ jobs:
           npm install --no-save @oxlint/binding-linux-x64-gnu@$(node -p "require('./node_modules/oxlint/package.json').version")
 
       - name: Run code validation (Linter)
-        run: npm run lint
+        run: npx oxlint src
